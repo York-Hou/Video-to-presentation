@@ -1,0 +1,12 @@
+@startuml
+actor User
+participant "Main / API" as App
+participant PresentationBuilder
+participant Exporter
+
+App -> PresentationBuilder : build_marp(slides)
+PresentationBuilder --> App : markdown content
+App -> Exporter : export_markdown(path, content)
+Exporter --> App : file saved to outcomes/
+App --> User : presentation.md generated
+@enduml

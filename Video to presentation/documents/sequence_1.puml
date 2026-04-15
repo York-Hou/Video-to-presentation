@@ -1,0 +1,10 @@
+@startuml
+actor User
+participant "Main / API" as App
+participant VideoFrameProcessor
+
+User -> App : run main.py or POST /api/v1/videos
+App -> VideoFrameProcessor : extract_frames(video_path)
+VideoFrameProcessor --> App : list of frames
+App --> User : processing started
+@enduml

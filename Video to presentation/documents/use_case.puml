@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor User
+
+rectangle "Video to Presentation Service" {
+  usecase "Upload/Register Video" as UC1
+  usecase "Extract Frames" as UC2
+  usecase "Detect & Crop Borders" as UC3
+  usecase "Recognize Slide Content" as UC4
+  usecase "Generate Marp Presentation" as UC5
+  usecase "Export Results" as UC6
+}
+
+User --> UC1
+User --> UC5
+User --> UC6
+
+UC1 --> UC2
+UC2 --> UC3
+UC3 --> UC4
+UC4 --> UC5
+UC5 --> UC6
+
+note right of UC4
+  Currently uses MockRecognizer
+end note
+@enduml
+@enduml

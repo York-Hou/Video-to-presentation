@@ -1,0 +1,12 @@
+@startuml
+actor User
+participant "Main / API" as App
+participant VideoFrameProcessor
+participant SlideTextRecognizer
+
+App -> VideoFrameProcessor : detect_and_crop(frame)
+VideoFrameProcessor --> App : cropped image
+App -> SlideTextRecognizer : recognize(cropped_image)
+SlideTextRecognizer --> App : Slide object
+App --> User : slide preview ready
+@enduml

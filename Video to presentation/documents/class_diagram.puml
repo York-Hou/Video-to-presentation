@@ -1,0 +1,54 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 300
+
+' ==================== 主类 ====================
+class VideoFrameProcessor {
+  +extract_frames(path: str, step: int)
+  +detect_and_crop(frame)
+}
+
+abstract class SlideTextRecognizer {
+  +recognize(frame) : Slide
+}
+
+class MockRecognizer {
+  +recognize(frame) : Slide
+}
+
+class Slide {
+  +title : str
+  +content : str
+  +image_path : str
+}
+
+class PresentationBuilder {
+  +build_marp(slides: List[Slide]) : str
+}
+
+class Exporter {
+  +export_markdown(path: str, content: str)
+}
+
+' ==================== 关系 ====================
+VideoFrameProcessor --> SlideTextRecognizer : uses
+SlideTextRecognizer <|-- MockRecognizer
+SlideTextRecognizer --> Slide : creates
+VideoFrameProcessor *--> PresentationBuilder : uses
+PresentationBuilder *--> Exporter : uses
+
+' ==================== 注释 ====================
+note right of VideoFrameProcessor
+  Merged module:
+  - Frame extraction
+  - Border detection & crop
+end note
+
+note right of MockRecognizer
+  Current implementation:
+  returns mock Slide data
+end note
+
+@enduml
